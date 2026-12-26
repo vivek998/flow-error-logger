@@ -1,0 +1,32 @@
+name: Validate metadata
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate XML and JSON files
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path('.')
+          xml_files = list(root.rglob('*.xml'))
+          json_files = list(root.rglob('*.json'))
+          for path in xml_files:
+              ET.parse(path)
+          for path in json_files:
+              json.loads(path.read_text(encoding='utf-8'))
+          print(f'Validated {len(xml_files)} XML and {len(json_files)} JSON files.')
+          PY
+      - name: Check Apex test class is present
+        run: test -f force-app/main/default/classes/ErrorLoggerTest.cls
