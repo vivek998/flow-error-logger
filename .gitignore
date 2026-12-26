@@ -1,0 +1,13 @@
+.sfdx/
+.sf/
+.vscode/
+localdevserver/
+node_modules/
+*.org
+.DS_Store
+
+# local working notes — not part of the public repo
+_private/
+mdapi*/
+tabfix/
+deploy*.zip
